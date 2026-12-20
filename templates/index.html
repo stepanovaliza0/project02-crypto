@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курс криптовалют — вариант 9</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Курс криптовалют</h1>
+    <p class="hint">Данные из CoinGecko. Кэш — 5 минут.</p>
+
+    <form id="crypto-form" class="crypto-form">
+      <label for="ids">Криптовалюты</label>
+      <select id="ids" name="ids" multiple size="6" required>
+        {% for code, name in coins.items() %}
+          <option value="{{ code }}" {% if code == 'bitcoin' %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="vs">Валюта</label>
+      <select id="vs" name="vs" required>
+        {% for cur in currencies %}
+          <option value="{{ cur }}" {% if cur == 'rub' %}selected{% endif %}>{{ cur|upper }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Курс</button>
+    </form>
+
+    <p class="error" id="error" hidden></p>
+
+    <table class="rates-table" id="rates-table" hidden>
+      <caption>Курсы криптовалют</caption>
+      <thead>
+        <tr>
+          <th>Монета</th>
+          <th>Цена</th>
+          <th>Валюта</th>
+        </tr>
+      </thead>
+      <tbody id="rates-body"></tbody>
+    </table>
+
+    <p class="source" id="source" hidden></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("crypto-form");
+    const errorEl = document.getElementById("error");
+    const table = document.getElementById("rates-table");
+    const tbody = document.getElementById("rates-body");
+    const sourceEl = document.getElementById("source");
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      errorEl.hidden = true;
+      table.hidden = true;
+      sourceEl.hidden = true;
+
+      const selected = Array.from(document.getElementById("ids").selectedOptions)
+        .map(o => o.value);
+
+      if (selected.length === 0) {
+        errorEl.textContent = "Выберите хотя бы одну монету.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      const vs = document.getElementById("vs").value;
+      const url = `/crypto?ids=${encodeURIComponent(selected.join(","))}&vs=${encodeURIComponent(vs)}`;
+
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          let msg = data.error || "Ошибка запроса.";
+          if (data.available) msg += " Доступные: " + data.available.join(", ");
+          errorEl.textContent = msg;
+          errorEl.hidden = false;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        data.rates.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r.id}</td>
+            <td>${Number(r.price).toLocaleString("ru-RU", { maximumFractionDigits: 2 })}</td>
+            <td>${r.currency.toUpperCase()}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        table.hidden = false;
+        sourceEl.textContent = data.cached ? "Данные из кэша" : "Данные получены из API";
+        sourceEl.hidden = false;
+      } catch (e) {
+        errorEl.textContent = "Не удалось выполнить запрос.";
+        errorEl.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

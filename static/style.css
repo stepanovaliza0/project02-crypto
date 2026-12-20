@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #1e2430;
+  background: #f5f8fc;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 { font-size: 26px; margin: 0 0 8px; }
+
+.hint { color: #5a6475; font-size: 14px; margin: 0 0 20px; }
+
+.crypto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #d9e3f5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+label { font-weight: 600; font-size: 14px; }
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #c3d0e6;
+  border-radius: 8px;
+  background: #fff;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #2f5fd0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: #244db0; }
+
+.error {
+  margin-top: 16px;
+  padding: 10px 12px;
+  color: #d93025;
+  background: #fdf3f2;
+  border: 1px solid #f3c4bf;
+  border-radius: 8px;
+}
+
+.rates-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #d9e3f5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.rates-table caption {
+  caption-side: top;
+  font-weight: 700;
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e6eefc;
+  text-align: left;
+  font-size: 14px;
+}
+
+.rates-table th {
+  background: #eef3fd;
+  font-weight: 700;
+}
+
+.rates-table tr:last-child td { border-bottom: none; }
+
+.source {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #1b7f3b;
+}
